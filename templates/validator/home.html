@@ -1,0 +1,19 @@
+<!-------------------------------------------->
+<!-- Genero la PAGINA PRINCIPAL del sistema -->
+<!-------------------------------------------->
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Validador</title>
+</head>
+<body>
+  <!-- Form principal -->
+  <h1>Validador de direcciones</h1>
+  <form method="post" action="{% url 'validar' %}">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">Validar</button>
+  </form>
+</body>
+</html>

@@ -1,0 +1,27 @@
+
+<!------------------------------------------->
+<!-- renderiza cómo muestra los resultados -->
+<!------------------------------------------->
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Resultado</title>
+</head>
+<body>
+  <!-- Render de resultados -->
+  <h2>Resultado</h2>
+  <p><b>Ingresaste:</b> {{ entrada }}</p>
+  <p><b>Normalizada:</b> {{ normal }}</p>
+  <h3>Componentes</h3>
+<!-- Separación de componentes -->
+  <ul>
+  <li><b>Calle:</b> {{ calle|default:"—" }}</li>
+  <li><b>Altura:</b> {{ altura|default:"—" }}</li>
+  <li><b>Barrio:</b> {{ barrio|default:"—" }}</li>
+  <li><b>CP:</b> {{ cp|default:"—" }}</li>
+</ul>
+
+  <p><a href="{% url 'home' %}">Volver</a></p>
+</body>
+</html>

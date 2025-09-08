@@ -1,0 +1,17 @@
+# Python/Django
+__pycache__/
+*.py[cod]
+*.egg-info/
+db.sqlite3
+/media/
+/staticfiles/
+/static/
+
+# Entornos y variables
+.venv/
+.env
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.vscode/
