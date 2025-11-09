@@ -11,10 +11,17 @@ https://docs.djangoproject.com/en/5.2/ref/settings/
 """
 
 from pathlib import Path
+import os
+from dotenv import load_dotenv
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
+# Carga variables desde .env
+load_dotenv(BASE_DIR / ".env")  
+
+# Archivo maestro que va a leer el validador/ML
+DATA_PROD_GPKG = Path(os.getenv("DATA_PROD_GPKG", BASE_DIR / "data" / "prod" / "posadas_layers.gpkg"))
 
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
@@ -38,6 +45,7 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'validator', # <-- Incluimos nuestra aplicación para correrla en Django.
+    'valid_dir',
 ]
 
 MIDDLEWARE = [

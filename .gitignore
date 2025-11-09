@@ -15,3 +15,23 @@ db.sqlite3
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Bases y datos pesados
+data/raw/**
+data/pretty/**
+data/interim/**
+data/prod/**
+data/archive/**
+!data/.keep
+
+# DB local
+db.sqlite3
+
+# Entornos
+.venv/
+__pycache__/
+
+# QGIS/aux
+*.qgz
+*.qgs
+*.aux.xml

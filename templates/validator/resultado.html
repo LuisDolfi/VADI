@@ -2,26 +2,38 @@
 <!------------------------------------------->
 <!-- renderiza cómo muestra los resultados -->
 <!------------------------------------------->
-<!doctype html>
-<html lang="es">
-<head>
-  <meta charset="utf-8">
-  <title>Resultado</title>
-</head>
-<body>
-  <!-- Render de resultados -->
-  <h2>Resultado</h2>
-  <p><b>Ingresaste:</b> {{ entrada }}</p>
-  <p><b>Normalizada:</b> {{ normal }}</p>
-  <h3>Componentes</h3>
-<!-- Separación de componentes -->
-  <ul>
-  <li><b>Calle:</b> {{ calle|default:"—" }}</li>
-  <li><b>Altura:</b> {{ altura|default:"—" }}</li>
-  <li><b>Barrio:</b> {{ barrio|default:"—" }}</li>
-  <li><b>CP:</b> {{ cp|default:"—" }}</li>
-</ul>
+<!-- resultado.html -->
+<h2>Resultado</h2>
 
-  <p><a href="{% url 'home' %}">Volver</a></p>
-</body>
-</html>
+<p>Ingresaste: <strong>{{ ingresada }}</strong></p>
+<p>Normalizada: <strong>{{ normalizada }}</strong> {% if tipo_via %} <em>({{ tipo_via }})</em>{% endif %}</p>
+
+<p>
+  <span style="padding:4px 8px; border-radius:6px; color:#fff; background: {{ color }};">
+    {% if status == 'exacta' %}Dirección válida (exacta)
+    {% elif status == 'alta' %}Dirección válida (alta)
+    {% elif status == 'media' %}Coincidencia ambigua
+    {% else %}No encontrada
+    {% endif %}
+  </span>
+  &nbsp;Score: <strong>{{ score }}</strong>
+</p>
+
+{% if sugerencias %}
+  <h4>Sugerencias</h4>
+  <ul>
+  {% for pretty, tipo, sc in sugerencias %}
+    <li>
+      <form method="post" action="{% url 'validar' %}" style="display:inline;">
+        {% csrf_token %}
+        <input type="hidden" name="direccion" value="{{ pretty }}">
+        <button type="submit">
+          {{ pretty }} <small>({{ tipo }}, {{ sc }})</small>
+        </button>
+      </form>
+    </li>
+  {% endfor %}
+  </ul>
+{% endif %}
+
+<p><a href="{% url 'home' %}">Volver</a></p>
